@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <button id="btn">click me</button>
+    <script>
+    // What is a Callback Function in JavaScript
+    function x(y) {
+
+    }
+    x(function y() {
+
+    })
+    // here y is a call back function
+
+
+
+    // JavaScript is a synchronous and single-threaded language
+        // due to call back function we can do asynchorous task in js
+        setTimeout(function () {
+            console.log("hello")
+        },5000)
+        console.log("heyy")
+        console.log("how are you")
+        // here callback function will not wait for the timer to expire , it will start executing next linej
+        // so multitask has happened 
+        // 0 - setTimeout is called → Timer starts
+        // 1 - "heyy" is printed
+        // 2 - "how are you" is printed
+        // 5 - console.log("hello") is scheduled
+        // 5 - "hello" is printed (since stack is free)
+
+        // The timer counts in parallel, but the actual callback (console.log("hello")) will only run after 5 
+        // seconds + when the call stack is empty.
+        
+
+
+    // Blocking the main thread
+    // Power of Callbacks?
+    // Deep about Event listeners
+    // Closures Demo with Event Listeners
+    // Scope Demo with Event listeners
+    // Garbage Collection & removeEventListeners
+
+    function btnCounter() {
+        let count = 1
+        document.getElementById("btn").addEventListener("click", function() {
+            console.log("button clicked - " + count)
+            count++
+        })
+    }
+    btnCounter() // we use this function to make a closure for data privacy
+
+    // addEventListener is too heavy ie that it consumes lots of memory space because it creates closure
+    // so in our website if we have too many eventListeners a lot of memory will be consumed and website 
+    // may slow down and so we have to remove eventListeners and hence free up space
+    
+    </script>
+</body>
+<!-- 
+While JavaScript callback functions are fundamental for asynchronous operations, they can introduce several 
+issues, particularly in complex applications:
+
+Callback Hell (Pyramid of Doom):
+
+    This is the most common and significant issue. It arises when multiple asynchronous operations are chained 
+    together, leading to deeply nested callback functions. This structure makes the code:
+    Difficult to Read and Understand: The indentation and nesting make the control flow hard to follow.
+    Hard to Maintain: Modifying or adding features to deeply nested callbacks becomes a challenging and 
+    error-prone task.
+    Error Handling Complexity: Propagating errors through multiple layers of callbacks can be cumbersome and lead 
+    to unhandled exceptions.
+
+Inversion of Control:
+
+    When using callbacks, the developer passes control of a piece of logic to another function. This means the 
+    developer loses direct control over when and how the callback is executed, relying on the calling function 
+    to invoke it correctly. This can lead to issues if the calling function has bugs or unexpected behavior.
+    -->
+</html>

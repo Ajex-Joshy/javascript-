@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        var x = 1
+
+        a()
+        b()
+        console.log(x)
+
+        function a() {
+            x = 10
+            console.log(x)
+        }
+        function b() {
+            x = 100
+            console.log(x)
+        }
+    </script>
+</body>
+</html>
+
+<!-- 
+Here's the working of code
+
+first the global execution context will be created
+as the gec is created it will be pushed into the call stack
+1. creation phase 
+    x : undefined
+    a : f a()
+    b : f b()
+2. execution phase
+    x : 1
+    new execution context for a will be created for function a
+    this will be then pushed into the call stack. now call stack contains gec in the bottom above that this fec(a).
+    now the control will be in line 17
+    1. creation phase
+        x : undefined
+    2. execution phase
+        x : 10
+        10 will be printed in console
+    after this the fec will be deleted and poped out of call stack
+
+    new execution context for a will be created for function b
+    this will be then pushed into the call stack. now call stack contains gec in the bottom above that this fec(b).
+    now the control will be in line 21
+    1. creation phase
+        x : undefined
+    2. execution phase
+        x : 100
+        100 will be printed in console
+    after this the fec will be deleted and poped out of call stack and control goes back gec at line 14
+
+    now the value of x will be printed ie 1 bcz it is the value of x now and other 2 values have already deleted
+    now there is nothing to be executed in next lines and the gec will be deleted
+-->

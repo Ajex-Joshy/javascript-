@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=s, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        arr = ["apple", "banana", "grape", "orange", 1, "2"]
+        console.log(arr)
+
+        // increasing array length
+        arr.length = 10
+        console.log(arr) // (10) ['apple', 'banana', 1, '2', empty × 6]
+
+        // decreasing array length
+         arr.length = 3 // this will delete the other elements
+        console.log(arr)
+        console.log(arr[3]) // undefined
+        // arr.length = 0 // will delete all the elements in array
+
+
+        console.log(Object.keys(arr))
+        for(let i in arr) {
+            console.log(i)
+        }
+        // in js array is stored as objects, the keys starts from 0
+
+        // Array methods have different behaviors when encountering empty slots in sparse arrays. In general, 
+        // older methods (e.g., forEach) treat empty slots differently from indices that contain undefined.
+        const color = ["red", "yellow", "blue"];
+        color[5] = "purple";
+        color.forEach((item, index) => {
+        console.log(`${index}: ${item}`);
+        });
+        // Output:
+        // 0: red
+        // 1: yellow
+        // 2: blue
+        // 5: purple
+
+        color.reverse(); // ['purple', empty × 2, 'blue', 'yellow', 'red']
+
+        const color2 = ["red", "yellow", "blue"];
+        color2[5] = "purple";
+        const iterator = color2.keys();
+        for (const key of iterator) {
+            console.log(`${key}: ${color2[key]}`);
+        }
+        // Output
+        // 0: red
+        // 1: yellow
+        // 2: blue
+        // 3: undefined
+        // 4: undefined
+        // 5: purple
+
+        const newColors = color2.toReversed(); // ['purple', undefined, undefined, 'blue', 'yellow', 'red']
+
+        // console.log([..."heyy"]) //spread operator - used to seperate elements
+        // rest operator used to bundle elements into array
+
+        function makeArray(...bundle) { // we can pass any no of arguments that will bundle to an array
+            console.log(bundle)
+            // return bundle
+        }
+        makeArray("bmw 7", "defender", "911")
+
+
+        function getAverage(...numbers) {
+            let sum = 0
+            for (let num of numbers) {
+                sum += num
+            }
+            let avg = sum / numbers.length
+            console.log(avg)
+        }
+        getAverage(1,2,3,4,5,6,7,8,9,10)
+
+        function combineString(...strings) {
+            console.log(strings.join(" "))
+        }
+        combineString("hai", "my", "name", "is", "Ajex", "Joshy")
+
+    </script>
+</body>
+</html>

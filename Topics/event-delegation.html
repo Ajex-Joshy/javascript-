@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div>
+        <ul id="category">
+            <li id="mobiles">Mobiles</li>
+            <li id="laptops">Laptops</li>
+            <li id="headset">Headset</li>
+        </ul>
+    </div>
+
+    <div id="form">
+        <input type="text" placeholder="name" id="name" data-uppercase> <!--using data we can set custom attributes  -->
+        <input type="text" placeholder="pan number" id="pan" data-uppercase>
+        <input type="text" placeholder="place" id="place">
+    </div>
+
+    <script>
+        document.getElementById("category").addEventListener('click', (e) => {
+             console.log(e.target) // to get which item is clicked
+            window.location.href = "/" + e.target.id
+        })
+    </script>
+
+    <script>
+        document.getElementById("form").addEventListener('keyup',(e) => {
+            if (e.target.dataset.uppercase !== undefined) {
+                e.target.value = e.target.value.toUpperCase()
+            }
+        })
+    </script>
+
+<!-- 
+limitation of event delegation
+    not all the events are not bubbled up for eg - blur, focus
+    if stopPropagation is given it wont work
+-->
+</body>
+</html>

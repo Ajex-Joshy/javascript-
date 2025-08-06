@@ -1,0 +1,32 @@
+JavaScript is a synchronous single-threaded language
+
+Synchronous:
+	•	Code is executed line-by-line, in order.
+	•	A line of code must finish running before the next one starts.
+Single-threaded:
+	•	JavaScript uses only one *call stack and one thread to execute code.
+	•	That means it can do only one task at a time.
+	•	If a task takes too long (e.g., a slow loop or blocking function), it can freeze the entire program — no other code runs until that task is done.
+
+An Execution Context is a concept that defines “where” and “how” the JavaScript code is executed.
+There are 3 types of Execution Contexts:
+    1. Global Execution Context (GEC) - Automatically created when JS starts. Runs in the global scope
+    2. Functional Execution Context (FEC) - Created every time a function is called. Each function has its own context.
+    3. Eval Execution Context (EEC) - Created when you use the eval() function. Not recommended.
+
+Each Execution Context has 2 phases:
+	1.	Creation Phase:
+                •	Memory is allocated for variables and functions.
+                •	var is initialized as undefined.
+                •	Functions are fully stored (hoisted).
+                •	A special this keyword is set.
+	2.	Execution Phase:
+                •	Code is actually executed line by line.
+                •	Variables are assigned real values.
+                •	Functions are invoked.
+
+Stack of Execution Contexts
+JavaScript uses a Call Stack to manage contexts:
+	1.	Global context is at the bottom.
+	2.	Every time a function is called, its context is pushed on top.
+	3.	When the function finishes, it’s popped off the stack.

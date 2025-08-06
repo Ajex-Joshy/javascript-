@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        console.log(a)  //undefined
+
+        console.log(b)  //ReferenceError: Cannot access uninitialized variable. 
+        var a = 1
+        let b = 10
+
+        // in the creation phase both the variables are assigned with undefined but let variables are not in 
+        // global scope they are in temporal dead zone until the variable is assigned original value in the 
+        // execution phase - thats how let & const are hoisted
+        // also note let variables are not attached to window object
+        window.a // 1 
+        window.b // undefined
+        window.x // undefined
+
+        // we cannot redeclare let variables. if we did it will not run a single line of code
+        //let b = 10 //SyntaxError: Cannot declare a let variable twice: 'b'.
+        // same in case if we redeclare let variables with var or const ie
+        // let c = 10
+        // var c = 10
+
+        // in const we cant even reinitialize it
+        // const c  - we need to initialize here itself
+        // c = 10 - it gives SyntaxError
+        // const d = 10
+        // d = 100  - will give an TypeError
+        // this will give an error and also will not even run a line of code
+    </script>
+</body>
+</html>

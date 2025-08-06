@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+</body>
+</html>
+<!-- 
+
+
+JavaScript is an interpreted language. To understand this better, let's look at interpreters, compilers, and 
+JIT (Just-In-Time) compilers:
+
+1. Interpreter: An interpreter runs instructions directly from the programming language without changing them 
+into machine code first.
+
+2. Compiler: A compiler changes the entire program into object code (or binary code) and saves it. This code 
+can then be run by the machine.
+
+3. JIT Compiler: A JIT compiler converts code into byte code first. Then, at runtime, it changes the byte 
+code into machine-readable code, which makes the program run faster.
+
+JavaScript is mainly interpreted, but modern JavaScript engines, like V8 in Google Chrome, use JIT 
+(Just-In-Time) compilation to boost performance. They convert JavaScript code into optimized machine code 
+right before it runs. This mix of interpretation and JIT compilation makes JavaScript fast and versatile for 
+web applications.
+
+
+code -> parsing -> compilation -> execution
+
+during parsing the code is broke down to tokens and AST is generated - abstract syntax tree
+this AST is passed to intrepreter and it converts to byte code and passes to execution phase
+during compilation the intrepreter takes the help of compiler of optimise the code
+
+in excecution phase we have 3 components
+memory heap
+garbage collector 
+call stack
+
+the garbage collector frees up the space in memory heap usind mark & sweep algorithm
+The mark and sweep algorithm is a garbage collection technique that identifies and reclaims memory occupied by 
+objects no longer in use. It works in two phases: a "mark" phase, where reachable objects are identified, and 
+a "sweep" phase, where unmarked (unreachable) objects are deallocated. 
+
+v8 - js engine
+intreprter - ignition
+compiler - turbofan
+garbage collector - orinoco & oilpan - it has a different purpose
+-->

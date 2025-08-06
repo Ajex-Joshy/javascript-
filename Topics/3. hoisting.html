@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        getName()
+        console.log(getName)
+        console.log(x)
+
+        var x = 7
+        function getName() {
+            console.log("Namaste Javascript")
+        }
+    </script>
+</body>
+</html>
+
+<!-- 
+Hoisting is a fundamental behavior in JavaScript where declarations of variables, functions, and classes 
+are conceptually moved to the top of their scope during the compilation phase, before the code is executed. 
+This means that the JavaScript interpreter processes these declarations before any code runs, making them 
+available throughout their containing scope, regardless of where they are actually declared in the source code.
+
+Here's how hoisting works with different types of declarations:
+
+1. Variable hoisting (with var)
+    When using the var keyword, only the declaration is hoisted to the top of its scope, and the variable is 
+    initialized with undefined. The actual assignment of a value happens at the line where it is written.
+    This means you can use a var variable before its declaration, but its value will be undefined until the 
+    assignment line is reached.
+
+    console.log(myVariable); // Output: undefined
+    var myVariable = "Hello";
+    console.log(myVariable); // Output: Hello
+
+2. Variable hoisting (with let and const)
+    let and const declarations are also hoisted, but they are not initialized with a default value. They enter a 
+    "Temporal Dead Zone" (TDZ) from the beginning of their scope until their declaration line is reached.
+    Attempting to access a let or const variable within the TDZ will result in a ReferenceError
+
+    console.log(myLetVariable); // ReferenceError: Cannot access 'myLetVariable' before initialization
+    let myLetVariable = "Hello";
+
+3. Function hoisting
+    Function declarations are fully hoisted, meaning both their names and their function bodies are moved to the
+    top of their containing scope.
+    This allows you to call a function declared with the function keyword before its definition in the code.
+
+    hoistedFunction(); // Output: "This function is hoisted!"
+    function hoistedFunction() {
+    console.log("This function is hoisted!");
+    }
+
+    Function expressions, on the other hand, are treated like variable declarations. The variable holding the
+    function expression is hoisted, but the function body is not. Therefore, you cannot call a function 
+    expression before its definition.
+    
+    notHoistedFunction(); // TypeError: notHoistedFunction is not a function
+    var notHoistedFunction = function() {
+    console.log("This function is not hoisted.");
+    };
+
+4. Class hoisting
+    Similar to let and const, class declarations are hoisted, but they are not initialized. You cannot access a 
+    class before its declaration, and doing so will result in a ReferenceError.
+
+    new MyClass(); // ReferenceError: Cannot access 'MyClass' before initialization
+    class MyClass {}
+
+-->

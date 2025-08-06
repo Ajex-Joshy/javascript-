@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        getUserInfo("001")
+        .then((recivedData) => console.log(recivedData))
+        .catch(e => console.log(e.message))
+        getUserInfo("002")
+        .then((recivedData) => console.log(recivedData))
+        .catch(e => console.log(e.message))
+        getUserInfo("003")
+        .then((recivedData) => console.log(recivedData))
+        .catch(e => console.log(e.message))
+
+
+        Promise.all([
+            getUserInfo("001"),
+            getUserInfo("002"),
+            //getUserInfo("003")
+        ])
+        .then((recivedData) => console.log(recivedData))
+        .catch(e => console.log(e.message))
+        // Promise.all is used to make parrallel (multiple) API call at time
+        // we will pass the promises as an iterable (array) as arguments to Promise.all
+        // after recieving all the data successfully it will return the data in array
+        // in between if any promises got rejected, promise.all will show the error at that moment and will not wait 
+        // for the other promises to settled
+
+        Promise.allSettled([
+            getUserInfo("001"),
+            getUserInfo("002"),
+            getUserInfo("003")
+        ])
+        .then((recivedData) => console.log(recivedData))
+        .catch(e => console.log(e.message))
+        // The Promise.allSettled will not show error if one fails here it will return an array with 3 objects
+        // with keys 'status','value' - the status of first two will be fulfilled while the last one will be rejected
+        // with 'reason' as second key instead of value
+
+        Promise.race([
+            getUserInfo("001"),
+            getUserInfo("002"),
+            getUserInfo("003")
+        ])
+        .then((recivedData) => console.log(recivedData))
+        .catch(e => console.log(e.message))
+
+        Promise.race([
+            getUserInfo("003"),
+            getUserInfo("002"),
+            getUserInfo("001")
+        ])
+        .then((recivedData) => console.log(recivedData))
+        .catch(e => console.log(e.message + ' in  race'))
+
+        // here its litteraly race between the passed promises which promise gets first settled it returns
+        // if the first settled promise is fullfilled it returns the value but if it is rejected it returns
+        // errors
+        // no matter its fullfilled or rejected the first settled promise will be return and does not wait for
+        // other to complete
+
+        Promise.any([
+            getUserInfo("003"),
+            getUserInfo("002"),
+            getUserInfo("001")
+        ])
+        .then((recivedData) => console.log(recivedData ))
+        .catch(e => console.log(e.message))
+
+        Promise.any([
+            getUserInfo("003"),
+            getUserInfo("004"),
+            getUserInfo("005")
+        ])
+        .then((recivedData) => console.log(recivedData ))
+        .catch(e => {
+            console.log(e.message) // logs - All promises were rejected
+            console.log(e.errors) // logs - all 3 errors
+
+        }) 
+
+        // its very much simillar to race in race it returns the first settled promise in any it returns the 
+        // first resolved promise
+        // if all the promises got rejected then it will return an aggregateError - list of all results
+
+        function getUserInfo(userId) {
+            const userData = [
+                {
+                    userId : '001',
+                    name : "Ajex Joshy",
+                    place : "Thrissur"
+                },
+                {
+                    userId : '002',
+                    name : "Akshay Saini",
+                    place : "Deradun"
+                }
+            ]
+            const pr = new Promise(((resolve,reject) => {
+                const data = userData.filter(e => e.userId === userId)
+                if (data.length != 0) {
+                    resolve(data)
+                } else {
+                    reject(Error("User not found in DB"))
+                }
+            }))
+            return pr
+        }
+    </script>
+</body>
+</html>

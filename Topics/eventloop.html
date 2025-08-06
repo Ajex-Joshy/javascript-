@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <button id="btn">click  me</button>
+</body>
+</html>
+<!-- 
+first i will give an overview of behind the scenes
+we have some components lets see that
+js engine
+call stack - js is executed 
+web api's - 
+    setTimeout
+    DOM APIs
+    fetch()
+    console
+    these all are not part of javascript these are superpowers of browsers
+    and we access these super powers through window object
+microtask queue 
+callback queue
+    these both are for storing task but microtask queue has higher priority
+event loop - event loop continously monitor call stack and if call stack is found to be empty then it checks 
+             for any task in queue and then pushes it into the call stack 
+these all components are inside javascript runtime environment
+every browser has a javascript runtime environment
+lets see with one example 
+-->
+<script>
+    console.log("start")
+    setTimeout(function hello() { // hello is a callback function - function passed as an argument
+        console.log("hello")
+    },5000)
+    document.getElementById("btn").addEventListener("click", function btnClick() { // this also a callback function
+        console.log("button clicked")
+    })
+    fetch("https://api.netflix.com")
+    .then(function dataR() {  // runs this function when data is recieved from server
+        console.log("data recieved")
+    })
+    // consider a 10 million line of codes
+    console.log("end")
+</script>
+<!-- 
+let's goo behind the scenes yayyyy!!
+fist a global execution context will be created and pushed into call stack
+it prints start
+then the intresting part comes
+it first register the callback function hello() in the web API environment and sets a timer of 5sec
+then it proceeds to next line as time, tide and javascript waits for none
+    after the timer expires it pushes the function into callback queue
+it then goes to next line here, 
+it registers a callback funtion btnClick in the web API environment and pushes into the callback queue 
+when btn is clicked
+then it goes to next line and registers a callback funtion dataR in the web API environment and pushes into 
+the callback queue when data is recived 
+lets assume the data recieved in 50ms and the 10 million lines of code require 10s to execute
+
+now in console start is printed and hello is registered and timer starts then btnClick registered then dataR
+registered and recived data so it is pushed to microtask queue but it will not pushed to call stack bcz
+because call stack is not empty it contains gec
+by the time the timer expires and the hello is pushed to callback queue but not pushed into callstack
+after the execution of 10 million code it prints end and gec is popped out
+
+the event loop continously monitors callstack and it found callstack to be empty so it pushes the the task in 
+microtask queue into callstack one by one also these task will be deleted from microtask queue
+so it prints data recived and it pops out from callstack
+then event loop will push the task from callback queue (bcz no task left in microtask queue) so hello will be
+pushed to callstack hence hello will be printed
+
+if btn is clicked then btnClick is pushed into callback queue
+-->
+
+<!-- 
+the output will be
+start
+end
+data recieved
+hello
+-->
+
+<!-- 
+so the question now appears is that which all task will be pushed to microtask queue?
+    all the callback functions which comes through promises will go inside microtask queue and also the 
+    mutation observer
+    queueMicrotask()
+    all other goes into callback queue
+fetch().then(...) returns a Promise, and the .then callback goes to the Microtask Queue once resolved.
+
+queueMicrotask() is a built-in JavaScript method used to schedule a function to run after the current task, but 
+before any setTimeout, setInterval, or other callback queue tasks — essentially placing it in the Microtask 
+Queue.
+
+MutationObserver is a built-in JavaScript API that lets you watch for changes to the DOM tree. It’s a 
+powerful tool when you want to react to dynamic changes in the HTML structure without using slow methods like 
+polling (setInterval).
+
+Starvation of callback queue
+    if the task in microtask queue creates another task in microtask queue and goes on like that\
+    the task in callback  queue will never get chance to run this is called starvation of callback queue
+-->

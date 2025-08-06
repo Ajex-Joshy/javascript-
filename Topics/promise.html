@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js" integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q" crossorigin="anonymous"></script>
+</head>
+<body>
+    <div class="items d-flex justify-content-center mt-5 gap-5">
+        <button id="a" type="button" class="btn btn-primary">Apple</button>
+        <button id="b" type="button" class="btn btn-primary">Banana</button>
+        <button id="o" type="button" class="btn btn-primary">orange</button>
+        <button id="g" type="button" class="btn btn-primary">Grape</button>
+    </div>
+    <div id="cart-box" class="cart m-auto mt-5 d-flex justify-content-center" style="width: 300px; height: 200px; border: 1px solid black;">
+        <h4 class="text-center">Cart</h4>
+    </div>
+    <div class="items d-flex justify-content-center mt-5 gap-5">
+        <button id="finish" type="button" class="btn btn-primary">Pay Now</button>
+    </div>
+    
+    
+
+    <!-- 
+    if we have to do asychorous task we will use callback function but if we use too many nested callback
+    function it may lead to callback hell and also we will lose the control of calling the function ie
+    invasion of control
+    so here comes the promise, which gives us trust and gurantee in asyn operations. let me show you one example
+    -->
+    <script>
+        // a promise is a object which contains promiseState and promiseResult as two keys
+        // promiseState can have 3 values -
+            // pending - when data not recieved
+            // fulfilled - when data recieved
+            // reject - when data will be rejected
+        // promiseResult will contain the data returned by the api
+        // so when can give a callback function using then and the function will work only when data is recieved
+        // may be this may take some time to receive data so initialy it will be in pending and when data 
+        // recives it will be fullfilled 
+        // also this is obivously an asynchronous task
+        // for example in case of vending machine after user paid the money a promise will be returned with
+        // data money recieved then the disposing function will work to give required item to the user
+
+        // consuming a promise
+
+
+        // const github_api = "https://api.github.com/users/ajex-joshy"
+        
+        // const user = fetch(github_api) // this will return a promise
+        // user.then((data) => {
+        //     console.log("user data recived")
+        //     console.log(data)
+        // })
+
+        // console.log(user)
+
+
+
+        // here is the defintion for promise - the most beautiful def
+        // promise is an object representing eventual completion or failure of an asynchronous operation    
+
+        // so instead of callback hell we can use promise chain
+        </script>
+
+            <!-- const cart = ["shoes", "pants", "kurta"];
+            createOrder(cart, function (orderId) {
+                proceedToPayment (orderId, function (paymentInfp) {
+                    showOrderSummary(paymentInfp, function () {
+                        updateWalletBalance();
+                    }) ;
+                });
+            }); // callback hell
+
+            createOrder (cart)
+            .then ((orderId) = proceedToPayment (orderId) )
+            .then ( (paymentInfo) => showOrderSummary (paymentInfo))
+            .then ( (paymentInfo) => updateWalletBalance (paymentInfo)); // promise chain -->
+    
+    <script>
+        // creating a promise
+        cart = []
+        document.getElementById("a").addEventListener("click",function() {
+            cart.push("apple")
+            document.getElementById("cart-box").innerHTML += "<h5><br>Apple</h5>"
+        })
+        document.getElementById("b").addEventListener("click",function() {
+            cart.push("Banana")
+            document.getElementById("cart-box").innerHTML += "<h5><br>Banana</h5>"
+        })
+        document.getElementById("o").addEventListener("click",function() {
+            cart.push("Orange")
+        })
+        document.getElementById("g").addEventListener("click",function() {
+            cart.push("Grape")
+        })
+
+
+        document.getElementById("finish").addEventListener("click",function() {
+            wholeFunc()
+        })
+        
+        function wholeFunc() {
+            CreateOrder(cart)
+            .then(function(orderId) {
+                console.log("proceed to payment")
+                console.log("order Id : " + orderId)
+                return proceedToPayment(orderId)
+            })
+            .then(function(paymentInfo) {
+                console.log(paymentInfo)
+                //window.location.href = "https://razorpay.com/payment-link/plink_QxHik9JGA3NJ8A/test"
+            })
+            .catch(function(errMsg) {
+                console.log("Error Occured: " + errMsg.message)
+            })
+            
+
+            function CreateOrder(cart) {
+                const pr = new Promise(function(resolve, reject){
+                    if (cart.length > 0) {
+                        const orderId = "1243"
+                        resolve(orderId)
+                    } else {
+                        const err = new Error("Cart is empty")
+                        reject(err)
+                    }
+                })
+                return pr
+            }
+
+            function proceedToPayment(orderId) {
+                const pr = new Promise(function(resolve, reject) {
+                    if (orderId > 999) { // dummy condition
+                        resolve("payment succesfull")
+                    } else {
+                        reject(Error("payment unsuccesfull"))
+                    }
+                })
+                return pr
+            }
+        }
+    </script>
+</body>
+</html>

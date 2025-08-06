@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        function x() {
+            const a = 10
+            function y() {
+                console.log(a)
+            }
+            y()
+        }
+        x()
+        // A closure is the combination of a function and its lexical environment, which includes variables 
+        // from the outer (enclosing) function's scope. This allows the inner function to continue to access 
+        // the variables from the outer function, even after the outer function has finished executing.
+
+        //also we can return a function
+        function a() {
+            let b = 100
+            function c() {
+                console.log(b)
+            } 
+            b = 2
+            return c
+            b = 3
+        }
+        const func = a()
+        console.log(func)
+        func()
+    </script>
+
+    <script>
+        // Data hiding using closures
+
+        function counter() {
+            let count = 0
+            return function counterIncrement () {
+                count++
+                console.log(`count : ${count}`)
+            }
+
+        }
+        const counter1 = counter()
+        counter1()
+        counter1()
+        // here i cant acess count variable outside the function, 
+        //Here, count is encapsulated inside the counter function. It’s not accessible from the outside, only 
+        // through the returned inner function.
+        // this is known as functional encapsulation - using closures
+
+        const counter2 = counter() // this will be another counter as it will create another closure with new count variable
+        counter2();counter2();counter2();
+
+        // now we will make this counter more scalable
+
+        function Counter() {  // this is a constructor function - as per naming convention statr with capital letter
+            let count = 0
+            this.counterIncrement = () => {
+                count++
+                console.log(`count_2 : ${count}`)
+            } 
+            this.counterDecrement = () => {
+                count--
+                console.log(`count_2 : ${count}`)
+            }
+        }
+        const counter_1 = new Counter()
+        counter_1.counterIncrement()
+        counter_1.counterIncrement()
+        counter_1.counterDecrement()
+
+    </script>
+</body>
+</html>
+
+<!-- 
+in js we can pass function as an argument 
+or we can return a function
+
+A function along with its lexical scope bundeled together is closure
+
+disadvantage of closure - 
+lots of memory consumption
+
+The Garbage Collector (GC) is a built-in mechanism in JavaScript engines (like V8, used in Chrome and Node.js)
+that automatically frees up memory by removing data (objects, variables) that your code no longer uses.
+
+in modern browsers and js engines the garbage is smartly collected for eg
+-->
+<script>
+    function a() {
+        let x = 10
+        let y = 20
+        return function b() {
+            console.log(x)
+        }
+    }
+    // here the function b forms a closure with variables x and y but js engine will reserve memory for only
+    // x variable as x is referenced inside the inner function. As soon as the a() runs of the y is garbage 
+    // collected ie it frees up space of y and it is no longer accessible
+</script>

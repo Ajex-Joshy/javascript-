@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <button id="shoot">Shoot</button>
+
+    <script>
+        let num = 1;
+        let f = throttledShoot(shoot,1000);
+
+        document.getElementById('shoot').addEventListener('click',() => {
+            f();
+        })
+        
+        function shoot() {
+            console.log('shooting ' + num++);
+        }
+
+        function throttledShoot(shoot,interval) {
+            let flag = true;
+            return function() {
+                if (flag) {
+                    shoot();
+                    flag = false;
+                    setTimeout(() => {
+                        flag = true
+                    },interval)
+                }
+            }
+        }
+    </script>
+</body>
+</html>

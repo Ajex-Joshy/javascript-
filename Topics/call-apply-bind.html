@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        // call applly bind are function sharing methods
+    const student1 = {
+        firstname : "Ajex",
+        lastname : "Joshy",
+        printName : function() {
+            console.log(this.firstname + " " + this.lastname)
+        }
+    }
+    student1.printName()
+
+    const student2 = {
+        firstname : "Nikhil",
+        lastname : "Kilivayil"
+    }
+    // suppose we have to call the method printName in student2 we does not need to repeat it, we can use call
+    student1.printName.call(student2) // here we are calling the function and passing the reference of this
+                                      // in call, ie we are overriding the value of this 
+
+    const staff1 = {
+        firstname : "Ajex",
+        lastname : "Joshy",
+    }
+    
+    const staff2 = {
+        firstname : "Nikhil",
+        lastname : "Kilivayil"
+    }
+    const staff3 = {
+        firstname : "Elon",
+        lastname : "Musk"
+    }
+    function printDetails(city, state) { // we can use it for function also
+        console.log(this.firstname + " " + this.lastname + " from " + city + ", " + state)
+    }
+
+    printDetails.call(staff1, "Thrissur", "Kerala") // the first argument we are giving is the reference for this
+                                                    // the other arguments are the parameters for the function we declare
+    printDetails.apply(staff2, ["Malapuram", "Kerala"])
+
+    // the primary difference between the call and apply is that call takes the arguments individually and apply
+    // takes the argument in array
+
+    const staff3Details = printDetails.bind(staff3, "california") // returns a copy of function with the given reference. 
+                                                                  // it does not invoke a function
+    staff3Details("USA") // its not neccesary to give all the arguments when binding we can also give during invoking
+    console.log(staff3Details)
+    
+    </script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <input type="text" placeholder="search items" id="search-box">
+
+    <script>
+        let num = 1;
+        const f = debounce(getData,300);
+        document.getElementById('search-box').addEventListener('keyup',() =>{
+            f();
+        })
+
+
+        function getData() {
+            console.log('data printing ' + num++);
+        }
+
+        function debounce(cb,delay) {
+            let timerId;
+            return function() {
+                clearTimeout(timerId);
+                timerId =  setTimeout((e) => {
+                    cb();
+                },delay)
+            }
+        }
+    </script>
+    <!-- To reduce the number of times a function runs and improve performance, particularly in situations 
+    where an event (like keyup, scroll, or resize) fires very frequently.
+    - mainly for rate limiting of fuction calls
+    -->
+</body>
+</html>

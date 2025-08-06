@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1 id="text"></h1>
+    <script>
+        {
+            var a = 10
+            let b = 20
+            const c = 30
+        }
+        console.log(a) //10
+        console.log(b) //ReferenceError
+        console.log(c) //ReferenceError
+    </script>
+</body>
+</html>
+
+<!-- 
+block {} is used to give multiple line of code where js expects single line of code. for eg
+if (true) console.log(10)
+but if we want to give multiple lines of code we use block {}
+if (true) {
+console.log(10)
+console.log(100)
+}
+but the intresting thing is that
+we can acess var variables inside and outside block but we can't acess let and const outside block
+thats why we say let and const are block scoped
+-->
+<script>
+    // shadowing
+    var a = 1
+    let b = 2
+    const c = 3
+    {
+        var a = 4
+        let b = 5
+        const c = 6
+        console.log(a) // This reassigns the global 'a'
+        console.log(b) // Shadows the outer 'b' (block-scoped)
+        console.log(c) 
+    }
+    console.log(a) // 4 because var a has the same memory location in the global scope 
+    console.log(b) // 2 block scoped 
+    console.log(c) // 3 block scoped
+
+    const name = prompt("Enter your name")
+    document.getElementById("text").innerText = name
+</script>
+<!-- In JavaScript, shadowing happens when a variable declared inside a block or function has the same name 
+ as a variable declared in an outer scope. The inner variable “shadows” or hides the outer one within that 
+ block or function. -->

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <style>
+        div {
+            max-width: 800px;
+            max-height: 6000px;
+            padding: 50px;
+            border: 1px solid black;
+        }
+    </style>
+    <div id="Grandparent">
+        grandparent
+        <div id="parent">
+            parent
+            <div id="child">
+                child
+            </div>
+        </div>
+    </div>
+
+    <!-- 
+    there are 2 types of propagation 
+    1. bubling
+        target to outer
+        by default
+    2. capturing
+        outer to target
+        to enable it give true in useCapture
+    there will be a sequence that the propagation will happen
+    first the capturing will occur from top to target then bubbling from target to top
+    during capturing which all have useCapture = true that will work then in bubbling which all have false
+    will work (by default false)
+    -->
+    <script>
+        document.getElementById("Grandparent").addEventListener('click',(e) => {
+            // e.stopPropagation() // this is to stop propagation
+            console.log("Grandparent")
+        },true)
+        document.getElementById("parent").addEventListener('click',() => console.log("parent"))
+        document.getElementById("child").addEventListener('click',() => console.log("child"))
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+<!--  
+    1. in js there are 2 types of data types
+    primitive datatypes
+        immutable and stored by value 
+        string, number, boolean, null, undefined,symbol, bigint
+    non primitive datatype
+        mutable and stored by reference 
+        object, array, function
+    
+
+2. Falsy Values:
+    There are a specific set of values in JavaScript that are considered "falsy." These values, when encountered in a Boolean context, are coerced to false. The falsy values are:
+    false (the Boolean primitive)
+    0 (the number zero)
+    -0 (negative zero)
+    0n (BigInt zero)
+    "" (an empty string)
+    null
+    undefined
+    NaN (Not-a-Number)
+    document.all (a legacy, non-standard value, also falsy)
+
+
+3. Truthy Values:
+    All values that are not explicitly defined as falsy are considered "truthy." This means that when a truthy value is encountered in a Boolean context, it is coerced to true. Examples of truthy values include:
+    true (the Boolean primitive)
+    Any non-zero number (e.g., 1, -42, 3.14)
+    Any non-empty string (e.g., "hello", "false", "0")
+    Objects (e.g., {}, [], new Date(), functions)
+    Symbols
+
+
+4. Type coercion (typing casting)
+    in JavaScript refers to the automatic (implicit) or explicit (Number(),string()) conversion of values from 
+    one data type to another. 
+
+
+5.  typeof vs instanceof
+    typeof - unary operator,  returns a string,  indicating the primitive type of its operand.
+    instanceof - binary operator, returns a boolean. checks if an object is an instance of a specific 
+    constructor function (or class in modern JavaScript)
+-->
+    <script>
+        class Person {}
+        const john = new Person();
+        const arr = [1, 2, 3];
+
+        console.log(john instanceof Person); // true
+        console.log(arr instanceof Array);   // true
+        console.log(arr instanceof Object);  // true (Array inherits from Object)
+        console.log("hello" instanceof String); // false (primitive strings are not instances of String object)
+    </script>
+
+
+<!-- 6. pure Functions
+    It always returns the same result for the same input.
+    does not modify variables outside its scope. (no side effects) -->
+
+    <script>
+        function add(a, b) {
+            return a + b;
+        }
+        console.log(add(2, 3)); 
+        console.log(add(2, 3));
+    </script>
+
+
+<!-- 7. factory function
+    In JavaScript, a factory function is a function that creates and returns a new object. It serves as a 
+    blueprint for generating multiple instances of objects -->
+
+    <script>
+        function createPerson(name, age) {
+            return {
+                name: name,
+                age: age,
+                greet: function() {
+                console.log(`Hello, my name is ${this.name} and I am ${this.age} years old.`);
+                }
+            };
+            }
+
+            const person1 = createPerson('Alice', 30);
+            const person2 = createPerson('Bob', 25);
+
+            person1.greet(); // Output: Hello, my name is Alice and I am 30 years old.
+            person2.greet(); // Output: Hello, my name is Bob and I am 25 years old.
+    </script>
+            
+
+<!-- 8. constructor function
+    In JavaScript, a constructor function is a regular JavaScript function used to create and initialize objects. 
+    It serves as a blueprint for creating multiple similar objects, each with its own set of properties and 
+    methods.  -->
+    <script>
+        function Person(name, age) {
+            this.name = name;
+            this.age = age;
+            this.greet = function() {
+                console.log(`Hello, my name is ${this.name} and I am ${this.age} years old.`);
+            };
+        }
+
+        // Creating new objects using the constructor
+        const person3 = new Person("Alice", 30);
+        const person4 = new Person("Bob", 25);
+
+        person1.greet(); // Output: Hello, my name is Alice and I am 30 years old.
+        person2.greet(); // Output: Hello, my name is Bob and I am 25 years old.
+    </script>
+
+<!--9.  difference between factory function and constructor function
+    naming convention
+        factory function - pascal, explictly returns object
+        constructor function - camel notation, implicitly returns object
+    both are used to create objects
+
+    10. IIFE (Immediately Invoked Function Expression) also known self-invoking function
+        a function that is defined and executed immediately after its creation.-->
+        <script>
+            (function() {
+                var message = "Hello from IIFE!";
+                console.log(message); // Output: Hello from IIFE!
+            })();
+
+            // Trying to access 'message' outside the IIFE will result in an error
+            // console.log(message); // ReferenceError: message is not defined
+        </script>
+
+
+
+<!-- 10. setTimeout - will run func after the expires
+         setInterval - will run the func at specified intervals
+
+         now to cancel a setTimeout after 1 sec-->
+         <script>
+            const timeout = setTimeout(() => {
+                console.log("this will print after 3 secs")
+            }, 3000);
+
+            setTimeout(() => {
+                clearTimeout(timeoutId)
+            },1000) // this will cancel out the setTimeout
+
+            function cancelsetTimeout(timeoutId) {
+                clearTimeout(timeoutId)
+            }
+            // cancelsetTimeout(timeout) // this will cancel the settimeout
+            // clearInterval(intervalId) // for setInterval
+         </script>
+
+
+<!-- 11. closures
+    applications - data encapsulation, function currying
+    limitations - high memory use and potential memory leak
+
+
+12. callback function 
+    applications - Asynchronous Operations, Higher-Order Functions and Array Methods, Event Handling setTimeout and setInterval
+    limitations - Callback Hell (Pyramid of Doom), Loss of Control (Inversion of Control) 
+13. Asynchronous APIs in JavaScript enable non-blocking operations, allowing programs to perform tasks like 
+    network requests or file operations without freezing the main execution thread.
+14. Asynchronous iteration in JavaScript provides a mechanism to iterate over data that becomes available asynchronously, 
+    without blocking the main thread.
+-->
+
+
+</body>
+</html>

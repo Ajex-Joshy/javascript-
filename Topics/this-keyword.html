@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <button onclick="alert(this)">click me</button>
+    <script>
+        //"use strict" // this will enable the strict mode - in simple way strict mode will have more strict rules
+
+        // this in global space
+
+            // this in global space represents the global object
+            // global object may defer in browser, nodejs etc..
+            // in browser global object refers to window 
+            console.log(this) 
+
+
+        // this inside a function
+            // this will behaves diferently depends on strict mode and non-strict mode
+            // in non-strict mode this substiution happens
+            // in strict mode value depends on how the function is called
+            function x() {
+                console.log(this)
+            }
+            x()
+            // in non-strtict mode - this sbstitution occurs ie
+            // if the value of this keyword is undefined or null - this keyword will be substituted with 
+            // global object (in browser - window)
+            // pls note only in non strict mode
+
+
+            // in strict mode
+            // the value of this keyword depends on how the function is called
+            x() // undefined
+            window.x() // global object - if called with reference
+
+        // this inside a object's method
+            const obj = {
+                a : 10,
+                x : function() { // this is known as method
+                    console.log(this) // it will return the current object
+                    console.log(this.a) // it will return the value of a in the current object
+                }
+            }
+            obj.x()
+            // A method is a function that is a property of an object. It is essentially a function defined as 
+            // a value of a key within an object. 
+        // call apply bind methods (sharing methods)
+            // see the call-apply-bind.html
+        // this inside arrow function - in arrow function it does not have its own this binding
+            // the value of this keyword will retain the value of the enclosing lexical context ie it will have 
+            // the value as it is placed in its outer lexical environment
+
+            const obj2 = {
+                a : 10,
+                b : () => {
+                    console.log(this) // it behaves as it is in its outer lexical env here, its outer lexical
+                                      // env is gobal scope, in global scope "this" has value global object
+                }
+            }
+            obj2.b()
+
+            //In arrow functions, the this keyword behaves differently than in regular functions. It does not 
+            // have its own this binding; instead, it inherits the this value from the surrounding (lexical) 
+            // scope where the arrow function is defined.
+
+            // this inside nested arrow function
+            const obj3 = {
+                a : 1000,
+                x : function () {
+                    (() => {
+                        console.log(this)
+                    })() 
+                    
+                }
+            }
+            obj3.x() // prints the object bcz that is the outer lexical env of this in arrow function
+
+        
+        // this inside DOM elements
+            // the value of this keyword in DOM elements will be the reference to the HTML elements
+        // this inside class, constructor -- its OOPs
+    </script>
+</body>
+</html>

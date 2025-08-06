@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        // we can do function currying in two ways using bind and closures
+
+        //using bind
+        function multiply(a,b) {
+            console.log(a * b)
+        }
+
+        const multiplyBy2 = multiply.bind(this, 2)
+        multiplyBy2(10)
+
+        const multiplyBy3 = multiply.bind(this, 3)
+        multiplyBy3(10)
+
+        // using closures
+        function Multiply(a) {
+            return function (b) {
+                console.log(a * b)
+            }
+        }
+        const multiplyBy4 = Multiply(4)
+        multiplyBy4(10)
+        const multiplyBy5 = Multiply(5)
+        multiplyBy5(10)
+    </script>
+</body>
+</html>

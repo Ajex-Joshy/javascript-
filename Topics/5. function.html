@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        // Function 
+        a() // works
+        function a() {
+            console.log("a called")
+        }
+
+        // Function Expression
+        //b() // TypeError
+        let b = function () {
+            console.log("b called")
+        } 
+        // function as value
+        // whats the difference between funtion statement and function expression? 
+        // the major difference is that during hoisting - in creation phase of execution context a()
+        // will be initialized as functions and b will be initialized as undefinded 
+
+        // Function Declaration
+        // it is same as function statement
+
+        // Anonymous Function
+        // function without name
+        //function () {
+
+        //} // this will be an error
+        // we can only use anonymous function as values
+        let c = function () {
+            console.log("b called")
+        } 
+
+        // Named Function Expression
+        let d = function e() {
+            console.log("e called")
+            console.log(e)
+            e() // This will keep calling itself infinitely, causing a stack overflow error eventually.
+        }
+        d()
+        //e()  // this will give an error bcz e is not in global scope — it’s only scoped inside the function.
+
+        // Difference between Parameters & Arguments?
+        function f(Parameter) {
+            console.log(Parameter)
+        }
+        f(argument)
+
+        // First Class Functions - the ability to use function as values and pass it as arguments and also to 
+        // return it from another function
+        // In JavaScript, first-class functions (also called first-class citizens) mean that functions are t
+        // reated like any other variable. You can:
+	    // 1.	Assign a function to a variable
+        // 2.	Pass a function as an argument to another function
+        // 3.	Return a function from another function
+
+        // Arrow Functions
+
+    </script>
+</body>
+</html>

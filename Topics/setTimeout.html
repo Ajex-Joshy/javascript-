@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<!-- <body>
+    <script>
+        function z() {
+            setTimeout(() => {
+                console.log("hii")
+            }, 1000)
+            for (let i = 0; i < 2000; i++) {
+                console.log(i)
+            }
+            console.log("hii")
+        }
+        z()
+        // setTimeot waits for nothing
+
+        for (var j = 1; j <= 5; j++) {
+            setTimeout(() => {
+                console.log(j)}, j*1000)
+        }
+        // does not works properly bcz var is function scoped - before the setTimeout works the runs completely
+        // and j points to 6 and 6 will be printed in after each secs 
+        for (let j = 1; j <= 5; j++) {
+            setTimeout(() => {
+                console.log(j)}, j*1000)
+        }
+        // here it works properly bcz let is blockscoped and each j has its own reference
+        // Each iteration creates a new block scope for j, so each callback remembers the correct value.
+
+        // if we want to print correctly using var then we need to seperate each iteration so it points to
+        // different values of j correctly
+
+        for (var k = 1; k <= 5; k++) {
+            ((k) => {
+                setTimeout( () => {
+                    console.log(k)
+                }, k * 1000)
+            })(k)
+        }
+        // this is nothing the setTimeout is put into a function, here i made a arrow function and immediately
+        // called it. so if there is an outer function each iteration Each iteration creates a new copy of k 
+        // which is preserved inside the setTimeout.
+    </script> 
+</body>
+</html>
+-->
+
+    <script>
+        // trust issues with setTimeout
+        // as we seen in event loop, we need the callstack to be free to execute callback function in setTimeout
+        // so if the callstack is not free after the timer in setTimeout expires it wont execute and here is a demo
+
+        console.log("start")
+        setTimeout(() => {
+            console.log("Hellooo")
+        }, 5000);
+        // now lets give a delay for 10 sec
+        let startTime = new Date().getTime() // will return the current time in millisecond
+        let endTime = startTime
+        while (endTime <= startTime + 10000) {
+            endTime = new Date().getTime()
+        }
+        console.log("end")
+    </script>
+

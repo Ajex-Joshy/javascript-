@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <input type="text" name="" id="search-box" placeholder="type here">
+    <script>
+        let str = '';
+        const save = debounceSaveTyping(saveTyping,300)
+        document.getElementById('search-box').addEventListener('keyup',() => {
+            save();
+        })
+
+        function saveTyping() {
+            str = document.getElementById('search-box').value
+            console.log(str);        
+        }
+
+        function debounceSaveTyping(cb, delay) {
+            let timerId;
+            return function() {
+            clearTimeout(timerId)
+               timerId = setTimeout(() => {
+                    cb();
+                },delay)
+            }
+        }
+    </script>
+</body>
+</html>

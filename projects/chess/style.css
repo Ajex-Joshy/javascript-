@@ -1,0 +1,47 @@
+body {
+    width: 100vw;
+    height: 100vh;
+}
+#game-board {
+    width: 600px;
+    height: 600px;
+    display: grid;
+    grid-template-columns: repeat(8, 90px);
+    justify-content: center;
+}
+.container {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+}
+.box-black,
+.box-white {
+    border: 1px solid #000;
+    text-align: center;
+    line-height: 40px;
+    font-family: monospace;
+    background-color: rgb(248, 245, 245);
+    height: 90px;
+   
+}
+.box-black {
+    background-color: rgb(6, 6, 6);
+}
+
+.elements {
+    margin-top: 20px;
+    font-size: 50px;
+    pointer-events: none;
+}
+.color-blue {
+    color: rgb(0, 128, 255);
+}
+.color-red {
+    color: red;
+}
+.indicator {
+    background-color: rgb(149, 238, 6);
+
+}
+
